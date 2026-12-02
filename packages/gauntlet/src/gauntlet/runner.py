@@ -30,7 +30,7 @@ from gauntlet.models import (
     Trajectory,
     TrialRecord,
 )
-from gauntlet.scoring import score_trial
+from gauntlet.scoring import score_trial, trial_status
 
 
 @dataclass(frozen=True)
@@ -115,13 +115,12 @@ async def run_trial(
             break
 
         checks = score_trial(case.expectations, traj, initial, final)
-        passed = all(c.passed for c in checks if c.gating)
         return TrialRecord(
             run_id=run_id,
             case_id=case.id,
             case_hash=case.content_hash,
             idx=idx,
-            status="passed" if passed else "failed",
+            status=trial_status(checks),
             attempts=attempt,
             checks=checks,
             trajectory=traj,
@@ -144,7 +143,7 @@ async def run_trial(
     )
 
 
-def _totals(trials: list[TrialRecord]) -> RunTotals:
+def run_totals(trials: list[TrialRecord]) -> RunTotals:
     return RunTotals(
         trials=len(trials),
         passed=sum(t.status == "passed" for t in trials),
@@ -244,7 +243,7 @@ async def run_suite(
             update={
                 "status": "failed",
                 "finished_at": datetime.now(UTC),
-                "totals": _totals(bundle.read_trials(out_dir)),
+                "totals": run_totals(bundle.read_trials(out_dir)),
             }
         )
         bundle.write_manifest(out_dir, manifest)
@@ -254,7 +253,7 @@ async def run_suite(
         update={
             "status": "aborted_budget" if budget_hit else "completed",
             "finished_at": datetime.now(UTC),
-            "totals": _totals(bundle.read_trials(out_dir)),
+            "totals": run_totals(bundle.read_trials(out_dir)),
         }
     )
     bundle.write_manifest(out_dir, manifest)

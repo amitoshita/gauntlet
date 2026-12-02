@@ -1,4 +1,4 @@
-"""Command-line entry point: ``gauntlet run`` and ``gauntlet show``."""
+"""Command-line entry point: ``gauntlet run``, ``gauntlet rescore`` and ``gauntlet show``."""
 
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ from rich.table import Table
 from gauntlet import bundle
 from gauntlet.adapter import AgentAdapter
 from gauntlet.models import GitContext, Suite, TrialRecord
+from gauntlet.rescore import RescoreError
+from gauntlet.rescore import rescore as rescore_bundle
 from gauntlet.runner import RunConflictError, RunOptions, run_suite
 from gauntlet.suite import SuiteError, load_suite
 from gauntlet.summary import failure_signatures, summarize
@@ -164,6 +166,48 @@ def run(
 
 
 @app.command()
+def rescore(
+    bundle_dir: Annotated[Path, typer.Argument(help="Run bundle to re-score (left untouched)")],
+    suite_dir: Annotated[Path, typer.Argument(help="Directory containing suite.yaml")],
+    out: Annotated[Path | None, typer.Option(help="New bundle directory")] = None,
+) -> None:
+    """Re-score a bundle with the current suite and scorers. No agent calls are made."""
+    out = out or bundle_dir.with_name(f"{bundle_dir.name}-rescored")
+    if out.resolve() == bundle_dir.resolve():
+        raise typer.BadParameter("--out must differ from the source bundle")
+    if (out / bundle.TRIALS).exists():
+        raise typer.BadParameter(f"{out} already holds a run; pass a new --out")
+    try:
+        suite = load_suite(suite_dir)
+        result = rescore_bundle(
+            bundle.read_manifest(bundle_dir), bundle.read_trials(bundle_dir), suite, _git_context()
+        )
+    except (SuiteError, RescoreError, bundle.BundleError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+
+    bundle.write_manifest(out, result.manifest)
+    for t in result.trials:
+        bundle.append_trial(out, t)
+
+    if result.changed_cases:
+        console.print(f"[bold]Case definitions changed since the run:[/] {result.changed_cases}")
+    console.print(f"\n[bold]{len(result.diffs)} trials changed[/]")
+    mark = {True: "[green]pass[/]", False: "[red]fail[/]", None: "[dim]-[/]"}
+    for d in result.diffs:
+        console.print(f"  {d.case_id} #{d.idx}: {d.before} -> {d.after}")
+        for f in d.flips:
+            console.print(f"      {mark[f.before]} -> {mark[f.after]}  {f.check_id}")
+
+    old = bundle.read_manifest(bundle_dir).totals
+    new = result.manifest.totals
+    console.print(
+        f"\npass {_fmt_rate(old.passed, old.passed + old.failed)} -> "
+        f"{_fmt_rate(new.passed, new.passed + new.failed)} | no agent calls made"
+        f"\nbundle: {out}"
+    )
+
+
+@app.command()
 def show(
     bundle_dir: Annotated[Path, typer.Argument(help="Run bundle directory")],
     case: Annotated[str | None, typer.Option(help="Print every trial of one case")] = None,
@@ -174,6 +218,7 @@ def show(
     console.print(
         f"[bold]{manifest.run_id}[/] {manifest.suite_name} | {manifest.agent.model} "
         f"| prompt {manifest.agent.prompt_hash} | {manifest.status}"
+        + (f" | rescored from {o.source_run_id}" if (o := manifest.rescored_from) else "")
     )
     if case is None:
         _print_summary(trials)

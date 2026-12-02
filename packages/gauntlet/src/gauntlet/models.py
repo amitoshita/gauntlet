@@ -214,6 +214,15 @@ class RunTotals(_Strict):
 RunStatus = Literal["running", "completed", "aborted_budget", "failed"]
 
 
+class RescoreOrigin(_Strict):
+    """Set on bundles produced by ``gauntlet rescore``: same trajectories, new scoring."""
+
+    source_run_id: str
+    source_suite_hash: str
+    rescored_at: datetime
+    git: GitContext = Field(default_factory=GitContext)  # scorer code that did the re-scoring
+
+
 class RunManifest(_Strict):
     schema_version: int = BUNDLE_SCHEMA_VERSION
     run_id: str
@@ -229,3 +238,5 @@ class RunManifest(_Strict):
     finished_at: datetime | None = None
     budget_usd: float | None = None
     totals: RunTotals = Field(default_factory=RunTotals)
+    # Additive and optional, so v1 readers of plain runs are unaffected; no schema bump.
+    rescored_from: RescoreOrigin | None = None

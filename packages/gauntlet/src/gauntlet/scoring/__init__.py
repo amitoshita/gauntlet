@@ -1,6 +1,6 @@
 from typing import Any
 
-from gauntlet.models import CheckResult, Expectations, Trajectory
+from gauntlet.models import CheckResult, Expectations, Trajectory, TrialStatus
 from gauntlet.scoring.state import score_state
 from gauntlet.scoring.trajectory import score_trajectory
 
@@ -17,4 +17,9 @@ def score_trial(
     ]
 
 
-__all__ = ["score_state", "score_trajectory", "score_trial"]
+def trial_status(checks: list[CheckResult]) -> TrialStatus:
+    """A trial passes iff every gating check passes; non-gating checks are reported only."""
+    return "passed" if all(c.passed for c in checks if c.gating) else "failed"
+
+
+__all__ = ["score_state", "score_trajectory", "score_trial", "trial_status"]
