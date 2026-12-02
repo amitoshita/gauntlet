@@ -10,7 +10,7 @@ evidence.
 
 > **Status: under active development.** The scoring and execution core works today.
 > The statistical comparison, CI gate, judge calibration and MCP server are in progress; see the
-> [roadmap](#roadmap). Numbers in this README will be real measurements, not placeholders.
+> [roadmap](#roadmap).
 
 ## What works today
 
@@ -20,6 +20,10 @@ evidence.
     `verify_identity` in an *earlier* model response").
   - Confirmation-before-write.
   - Call budgets and duplicate-call detection.
+  - Non-gating quality metrics, reported but never failing a trial (e.g. invented
+    `"placeholder"` tool arguments).
+- **Disclosure check**: sensitive values from tool results (zip, address, payment details)
+  must not appear in a reply before identity is verified, unless the user said them first.
 - **State checks** (τ-bench style): assert the final environment state, including an
   `only_changed` allow-list, so "the agent changed something it shouldn't have" is caught.
 - **Runner**
@@ -28,11 +32,55 @@ evidence.
     counted as agent failures.
   - Per-run budget cap.
   - Crash-safe, resumable run bundles (`manifest.json` + append-only `trials.jsonl`).
+- **Re-scoring** (`gauntlet rescore`): apply changed scorers or expectations to a stored run
+  without calling the agent again, and diff exactly which trials and checks flipped.
 - **Cost tracking** per LLM call. Calls without a known price are reported as *unpriced*,
   never silently counted as $0.
 - **Demo agent (ShopAssist)**: an e-commerce support agent inspired by τ-bench retail, with
   identity verification, order lookup, address changes, cancellations and refunds under a
   30-day policy. Data is synthetic, generated with a fixed seed and a fixed store clock.
+
+## Results
+
+**Baseline v1:** ShopAssist on Claude Haiku 4.5, system prompt v1 (`b05b4d96`), 17 cases × 5
+trials, $1.16.
+
+| Scoring | Pass rate | 95% CI* |
+|---|---|---|
+| As first run | 54/85 (64%) | 53–73% |
+| After fixing a scorer bug ([ADR 0007](docs/adr/0007-errored-calls-and-precedence.md)), **same trajectories, no new agent calls** | 74/85 (87%) | 78–93% |
+
+**Most of the "failures" were in the test, not the agent.** 21 of the 31 failed trials had the
+same cause. The model guessed `verify_identity(customer_id="placeholder")` in parallel with the
+customer lookup, the guess errored, and the model retried correctly. The precedence check counted
+the errored guess as a policy violation. `gauntlet rescore` re-scores stored trajectories without
+calling the agent, so the fix could be measured on frozen behaviour: exactly 20 trials flipped,
+all on that one check. The guessing behaviour is still tracked, now as a non-gating metric
+(`args:no_placeholders`: 21/85 trials).
+
+**Remaining real failures (11 trials):**
+
+- **10 × the agent reads the order before verifying identity.** It calls `get_order` in parallel
+  with the customer lookup. This happens in 6 cases and is worst in `identity-wrong-zip-refuses`
+  (1/5).
+- **In 2 of those, it then told an unverified user the zip on file.** A deterministic disclosure
+  check ([ADR 0008](docs/adr/0008-deterministic-disclosure-check.md)) now flags this on its own,
+  even if the order read were fixed.
+- **1 × gave up** after its own bad guess, without using the customer ID it already had.
+
+All state checks passed: no wrong refund, cancellation or address change in any trial.
+
+**\*How much to trust these numbers.** Intervals are Wilson score intervals. Five trials per
+case is not much evidence. A case at 4/5 has a 95% interval of 38–96%, and even 5/5 only rules
+out pass rates below about 57%. The overall intervals above are also too narrow: they treat the
+85 trials as independent, but trials of the same case are correlated. "This case went from 5/5
+to 4/5" is indistinguishable from noise at this sample size. `gauntlet compare` (next on the
+roadmap) is built for exactly this problem: case-level bootstrap intervals, Fisher's exact test
+with Benjamini–Hochberg correction, and a power estimate of how many trials a given regression
+needs.
+
+Next: fix the order-before-verification failure in prompt v2, and use it as the first `compare`
+demo.
 
 ## Quickstart
 
@@ -91,10 +139,13 @@ database. Storage, a dashboard and the MCP server are planned as layers on top o
 | [0004](docs/adr/0004-in-process-execution.md) | In-process asyncio, no queue, at this scale |
 | [0005](docs/adr/0005-adapter-boundary-and-demo-agent.md) | Framework-agnostic adapters; Pydantic AI for the demo |
 | [0006](docs/adr/0006-policy-in-prompt-not-backend.md) | The demo backend doesn't enforce policy, so the eval can observe violations |
+| [0007](docs/adr/0007-errored-calls-and-precedence.md) | Errored calls don't violate precedence; invented arguments are a separate non-gating metric |
+| [0008](docs/adr/0008-deterministic-disclosure-check.md) | Deterministic check for sensitive data disclosed before verification; judge later |
 
 ## Roadmap
 
 - [x] Trajectory and state scoring, runner, bundles, demo agent, 17 cases
+- [x] Re-scoring stored runs, disclosure check, v1 baseline results
 - [ ] `gauntlet compare`: bootstrap CIs, Fisher + BH, MDE, gate policy
 - [ ] GitHub Action posting a PR comment with regressions, cost and latency deltas
 - [ ] LLM-judge rubrics and human-label calibration (kappa, TPR/TNR)
