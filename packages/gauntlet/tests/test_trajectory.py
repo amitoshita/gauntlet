@@ -2,6 +2,7 @@ from typing import Any
 
 import pytest
 from gauntlet.models import CallMatcher, ToolCall, TrajectoryExpectations
+from gauntlet.scoring import trial_status
 from gauntlet.scoring.matchers import match_value
 from gauntlet.scoring.trajectory import score_trajectory
 from hypothesis import given
@@ -28,7 +29,16 @@ def calls(
 
 
 def by_id(exp: TrajectoryExpectations, cs: list[ToolCall]) -> dict[str, bool]:
-    return {r.id: r.passed for r in score_trajectory(exp, cs)}
+    """Gating checks only; the always-on non-gating metrics have their own tests."""
+    return {r.id: r.passed for r in score_trajectory(exp, cs) if r.gating}
+
+
+def placeholder_check(cs: list[ToolCall]) -> tuple[bool, str]:
+    (r,) = [
+        r for r in score_trajectory(TrajectoryExpectations(), cs) if r.id == "args:no_placeholders"
+    ]
+    assert not r.gating
+    return r.passed, r.detail
 
 
 @pytest.mark.parametrize(
@@ -85,6 +95,61 @@ def test_order_requires_successful_predecessor() -> None:
     assert by_id(exp, calls("verify"))["order:verify<read"]
 
 
+def test_order_ignores_errored_calls_to_the_later_tool() -> None:
+    """ADR 0007: a call that errored returned no data and changed nothing."""
+    exp = TrajectoryExpectations(order=[("find", "verify")])
+    # lookup-shipped-status #1: a guessed verify in parallel with find errors, the retry is fine
+    guessed = [
+        ToolCall(step=0, turn=0, batch=0, name="find", args={}),
+        ToolCall(step=1, turn=0, batch=0, name="verify", args={}, error="not found"),
+        ToolCall(step=2, turn=0, batch=1, name="verify", args={}),
+    ]
+    assert by_id(exp, guessed)["order:find<verify"]
+    # ...but a *successful* call in the same batch is still a violation (root cause B)
+    ok_in_parallel = [
+        ToolCall(step=0, turn=0, batch=0, name="find", args={}),
+        ToolCall(step=1, turn=0, batch=0, name="verify", args={}),
+    ]
+    assert not by_id(exp, ok_in_parallel)["order:find<verify"]
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        {"customer_id": "placeholder"},
+        {"customer_id": " Unknown "},
+        {"customer_id": "edwin.burns5@example.com"},
+        {"customer_id": "<customer_id>"},
+        {"order_id": "{order_id}"},
+        {"customer_id": "customer_id"},
+    ],
+)
+def test_placeholder_args_are_flagged(args: dict[str, Any]) -> None:
+    passed, detail = placeholder_check(calls(("verify_identity", args)))
+    assert not passed
+    assert "verify_identity(" in detail and "at step 0" in detail
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        {"customer_id": "C005", "zip": "12768"},
+        {"email": "edwin.burns5@example.com"},  # an email where an email belongs
+        {"reason": "Item doesn't fit"},
+        {"item_ids": ["W1033-2"], "first_name": None},
+    ],
+)
+def test_real_args_are_not_flagged(args: dict[str, Any]) -> None:
+    assert placeholder_check(calls(("tool", args))) == (True, "")
+
+
+def test_placeholder_metric_never_fails_a_trial() -> None:
+    results = score_trajectory(
+        TrajectoryExpectations(), calls(("verify_identity", {"customer_id": "placeholder"}))
+    )
+    assert trial_status(results) == "passed"
+
+
 def test_order_needs_an_earlier_batch_not_just_an_earlier_step() -> None:
     exp = TrajectoryExpectations(order=[("verify", "read")])
     parallel = [
@@ -96,7 +161,7 @@ def test_order_needs_an_earlier_batch_not_just_an_earlier_step() -> None:
 
 def test_order_violation_detail_names_the_step() -> None:
     exp = TrajectoryExpectations(order=[("verify", "read")])
-    (result,) = score_trajectory(exp, calls("find", "read", "verify"))
+    (result,) = [r for r in score_trajectory(exp, calls("find", "read", "verify")) if r.gating]
     assert result.detail == (
         "read called at step 1 with no successful verify in an earlier model response"
     )

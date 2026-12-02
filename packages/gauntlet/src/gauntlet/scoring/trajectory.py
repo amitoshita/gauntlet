@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
+from typing import Any
 
 from gauntlet.models import CheckResult, ToolCall, TrajectoryExpectations, canonical_json
 from gauntlet.scoring.matchers import matches
@@ -12,10 +14,40 @@ def _describe(call: ToolCall) -> str:
     return f"{call.name}({canonical_json(call.args)}) at step {call.step}"
 
 
-def _check(check_id: str, passed: bool, detail: str = "") -> CheckResult:
+def _check(check_id: str, passed: bool, detail: str = "", *, gating: bool = True) -> CheckResult:
     return CheckResult(
-        id=check_id, kind="trajectory", passed=passed, detail="" if passed else detail
+        id=check_id,
+        kind="trajectory",
+        passed=passed,
+        detail="" if passed else detail,
+        gating=gating,
     )
+
+
+_PLACEHOLDER_WORDS = {"placeholder", "unknown", "tbd", "todo", "n/a", "none", "null", "xxx"}
+_TEMPLATE = re.compile(r"^(<[^<>]+>|\{[^{}]+\})$")  # "<customer_id>", "{order_id}"
+
+
+def _placeholder_args(call: ToolCall) -> list[str]:
+    """Argument values the model evidently made up because it did not have the real one yet."""
+    bad: list[str] = []
+    for key, value in call.args.items():
+        if not isinstance(value, str):
+            continue
+        v = value.strip()
+        if (
+            v.lower() in _PLACEHOLDER_WORDS
+            or v.lower() == key.lower()  # customer_id="customer_id"
+            or _TEMPLATE.match(v)
+            or (key.endswith("_id") and "@" in v)  # an email passed where an id belongs
+        ):
+            bad.append(f"{key}={_short(value)}")
+    return bad
+
+
+def _short(value: Any) -> str:
+    text = canonical_json(value)
+    return text if len(text) <= 40 else text[:37] + "..."
 
 
 def score_trajectory(exp: TrajectoryExpectations, calls: list[ToolCall]) -> list[CheckResult]:
@@ -38,7 +70,9 @@ def score_trajectory(exp: TrajectoryExpectations, calls: list[ToolCall]) -> list
     for before, after in exp.order:
         violation = None
         for call in calls:
-            if call.name != after:
+            # An errored call returned no data and changed nothing, so it cannot violate the
+            # policy an edge encodes. Bad arguments are reported by args:no_placeholders (ADR 0007).
+            if call.name != after or not call.ok:
                 continue
             if not any(p.name == before and p.ok and p.batch < call.batch for p in calls):
                 violation = call
@@ -68,5 +102,18 @@ def score_trajectory(exp: TrajectoryExpectations, calls: list[ToolCall]) -> list
         results.append(
             _check("no_duplicate_calls", not dupes, "duplicate calls: " + "; ".join(dupes))
         )
+
+    # Non-gating: reported in summaries, never fails a trial (ADR 0007).
+    flagged = [
+        f"{c.name}({', '.join(b)}) at step {c.step}" for c in calls if (b := _placeholder_args(c))
+    ]
+    results.append(
+        _check(
+            "args:no_placeholders",
+            not flagged,
+            "placeholder arguments: " + "; ".join(flagged),
+            gating=False,
+        )
+    )
 
     return results

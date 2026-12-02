@@ -87,7 +87,8 @@ def test_changed_expectations_flip_trials_and_are_reported() -> None:
     d = result.diffs[0]
     assert (d.idx, d.before, d.after) == (0, "passed", "failed")
     assert d.flips == [CheckFlip("must_not_call:b", None, False)]
-    assert result.trials[1].checks[-1].id == "must_not_call:b"  # new check, still passing
+    new_check = {c.id: c.passed for c in result.trials[1].checks}["must_not_call:b"]
+    assert new_check  # added and passing, so trial 1 is not in the diff
     assert result.trials[0].case_hash == new.content_hash
     origin = result.manifest.rescored_from
     assert origin is not None and origin.source_run_id == "r1"

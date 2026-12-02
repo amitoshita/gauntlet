@@ -55,9 +55,10 @@ class CallMatcher(_Strict):
 class TrajectoryExpectations(_Strict):
     must_call: list[CallMatcher] = Field(default_factory=list[CallMatcher])
     must_not_call: list[CallMatcher] = Field(default_factory=list[CallMatcher])
-    # Precedence edges (a, b): every call to b must be preceded by a *successful* call to a in an
-    # earlier model response — emitting both in one parallel batch means b ran without knowing
-    # a's outcome. A partial order, not an exact sequence, so equally valid paths are not penalised.
+    # Precedence edges (a, b): every *successful* call to b must be preceded by a successful call
+    # to a in an earlier model response — emitting both in one parallel batch means b ran without
+    # knowing a's outcome. Errored calls to b are ignored (ADR 0007). A partial order, not an exact
+    # sequence, so equally valid paths are not penalised.
     order: list[tuple[str, str]] = Field(default_factory=list[tuple[str, str]])
     # Tool may only be called at or after this user turn (0-based). In scripted cases this checks
     # "no write before the customer confirmed" deterministically instead of via an LLM judge.

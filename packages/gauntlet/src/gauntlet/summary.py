@@ -18,6 +18,8 @@ class CaseSummary:
     cost_usd: float = 0.0
     latencies_ms: list[float] = field(default_factory=list[float])
     failing_checks: Counter[str] = field(default_factory=Counter[str])
+    # Non-gating checks that flagged a trial: reported, but never part of the pass rate.
+    warnings: Counter[str] = field(default_factory=Counter[str])
 
     @property
     def scored(self) -> int:
@@ -45,8 +47,20 @@ def summarize(trials: list[TrialRecord]) -> list[CaseSummary]:
         s.cost_usd += t.cost_usd
         s.latencies_ms.append(t.latency_ms)
         s.failing_checks.update(c.id for c in t.checks if c.gating and not c.passed)
+        s.warnings.update(c.id for c in t.checks if not c.gating and not c.passed)
     return sorted(
         by_case.values(), key=lambda s: (s.pass_rate is None, s.pass_rate or 0, s.case_id)
+    )
+
+
+def warning_counts(trials: list[TrialRecord]) -> Counter[str]:
+    """Scored trials flagged by each non-gating check, whether the trial passed or failed."""
+    return Counter(
+        c.id
+        for t in trials
+        if t.status != "errored"
+        for c in t.checks
+        if not c.gating and not c.passed
     )
 
 

@@ -22,7 +22,7 @@ from gauntlet.rescore import RescoreError
 from gauntlet.rescore import rescore as rescore_bundle
 from gauntlet.runner import RunConflictError, RunOptions, run_suite
 from gauntlet.suite import SuiteError, load_suite
-from gauntlet.summary import failure_signatures, summarize
+from gauntlet.summary import failure_signatures, summarize, warning_counts
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 console = Console()
@@ -99,6 +99,13 @@ def _print_summary(trials: list[TrialRecord]) -> None:
         console.print("\n[bold]Failure signatures[/] (failed trials per check)")
         for check_id, n in sigs.most_common(10):
             console.print(f"  {n:>3}  {check_id}")
+
+    warnings = warning_counts(trials)
+    if warnings:
+        scored = sum(t.status != "errored" for t in trials)
+        console.print("\n[bold]Non-gating metrics[/] (trials flagged; do not affect pass/fail)")
+        for check_id, n in warnings.most_common():
+            console.print(f"  {n:>3}/{scored}  {check_id}")
 
 
 @app.command()
@@ -191,7 +198,11 @@ def rescore(
 
     if result.changed_cases:
         console.print(f"[bold]Case definitions changed since the run:[/] {result.changed_cases}")
-    console.print(f"\n[bold]{len(result.diffs)} trials changed[/]")
+    status_flips = sum(d.before != d.after for d in result.diffs)
+    console.print(
+        f"\n[bold]{len(result.diffs)} trials changed[/] "
+        f"({status_flips} pass/fail flips, {len(result.diffs) - status_flips} check-only)"
+    )
     mark = {True: "[green]pass[/]", False: "[red]fail[/]", None: "[dim]-[/]"}
     for d in result.diffs:
         console.print(f"  {d.case_id} #{d.idx}: {d.before} -> {d.after}")

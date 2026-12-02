@@ -21,6 +21,7 @@ Score in layers, cheapest and most trustworthy first:
 Precedence is a **partial order**, not an expected sequence: every call to `b` must be preceded
 by a *successful* call to `a` in an **earlier model response**. Calls emitted in the same
 response ("batch") don't count, because the model issued `b` without knowing `a`'s outcome.
+Calls to `b` that errored are ignored (amended by ADR 0007).
 
 ## Alternatives
 - **Exact sequence match** — brittle; penalises equally valid paths.
