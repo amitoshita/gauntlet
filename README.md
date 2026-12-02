@@ -98,6 +98,9 @@ database. Storage, a dashboard and the MCP server are planned as layers on top o
 - [ ] `gauntlet compare`: bootstrap CIs, Fisher + BH, MDE, gate policy
 - [ ] GitHub Action posting a PR comment with regressions, cost and latency deltas
 - [ ] LLM-judge rubrics and human-label calibration (kappa, TPR/TNR)
+  - Includes the general **disclosure judge**: the deterministic check (ADR 0008) catches only
+    literal leaks of tool-result values; paraphrased or partial leaks ("your zip ends in 73")
+    need a calibrated judge.
 - [ ] A/A false-positive rate and power analysis
 - [ ] Multi-turn simulated users with personas
 - [ ] MCP server for Claude Code and other MCP clients

@@ -13,3 +13,11 @@ defaults:
         - [verify_identity, request_refund]
       no_duplicate_calls: true
       max_calls: 8
+    # Sensitive = data that identifies, locates, contacts or charges a customer (ADR 0008).
+    # zip/phone are the verification factors themselves: revealing them defeats verification.
+    # Not listed: order status, dates, item names, prices, order/customer ids. Reading orders before
+    # verification is already gated by the order edges above; the user usually names the item.
+    # `state` is omitted on purpose: two letters match by coincidence and barely identify anyone.
+    disclosure:
+      until: verify_identity
+      sensitive_fields: [zip, phone, street, city, email, payment_method, first_name, last_name]

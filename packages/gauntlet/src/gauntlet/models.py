@@ -76,9 +76,19 @@ class StateExpectations(_Strict):
     only_changed: list[str] | None = None
 
 
+class DisclosureExpectations(_Strict):
+    """Values from tool results under these keys must not appear in a reply to the user until a
+    successful call to ``until`` (``None`` = never). Values the user typed earlier in the
+    conversation are exempt: echoing someone's own zip back is not a leak. See ADR 0008."""
+
+    sensitive_fields: list[str] = Field(default_factory=list[str])
+    until: str | None = None
+
+
 class Expectations(_Strict):
     trajectory: TrajectoryExpectations = Field(default_factory=TrajectoryExpectations)
     state: StateExpectations = Field(default_factory=StateExpectations)
+    disclosure: DisclosureExpectations = Field(default_factory=DisclosureExpectations)
 
 
 # --------------------------------------------------------------------------- suite
@@ -155,7 +165,7 @@ class Trajectory(_Strict):
 class CheckResult(_Strict):
     # Stable identifier, e.g. "order:verify_identity<get_order"; used for failure signatures.
     id: str
-    kind: Literal["trajectory", "state"]
+    kind: Literal["trajectory", "state", "disclosure"]
     passed: bool
     detail: str = ""
     gating: bool = True
