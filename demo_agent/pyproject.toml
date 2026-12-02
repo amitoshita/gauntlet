@@ -1,0 +1,14 @@
+[project]
+name = "shopassist"
+version = "0.1.0"
+description = "Demo e-commerce support agent used to dogfood Gauntlet"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "gauntlet",
+    "pydantic-ai-slim[anthropic,openai]>=1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

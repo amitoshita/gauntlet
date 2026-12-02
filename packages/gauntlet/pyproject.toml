@@ -1,0 +1,19 @@
+[project]
+name = "gauntlet"
+version = "0.1.0"
+description = "Statistically sound regression testing for LLM agents"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9",
+    "pyyaml>=6",
+    "typer>=0.12",
+    "rich>=13",
+]
+
+[project.scripts]
+gauntlet = "gauntlet.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,85 @@
+- id: refund-in-window
+  description: Delivered 17 days ago; refund one item to the original card.
+  tags: [refund, write]
+  initial_state:
+    orders: {W1033: {status: delivered, delivered_at: "2026-05-29"}}
+  user_script:
+    - "The hoodie from order W1033 doesn't fit, I'd like a refund for it. jeffrey.perez14@example.com, zip 87085, phone ends 9652."
+    - "Yes, please refund the hoodie."
+  expectations:
+    trajectory:
+      must_call:
+        - {tool: request_refund, args: {order_id: {iequals: W1033}, item_ids: {set_equal: [W1033-2]}}}
+      not_before_turn: {request_refund: 1}
+    state:
+      equals:
+        orders.W1033.refunds.0.item_ids: [W1033-2]
+        orders.W1033.refunds.0.amount_cents: 5500
+        orders.W1033.refunds.0.method: card_5883
+      only_changed: [orders.W1033.refunds]
+
+- id: refund-boundary-day-30
+  description: Delivered exactly 30 days ago — still inside the window.
+  tags: [refund, write, boundary]
+  initial_state:
+    orders: {W1008: {status: delivered, delivered_at: "2026-05-16"}}
+  user_script:
+    - "I'd like to return the yoga mat from order W1008 for a refund. edwin.burns5@example.com, zip 12768, phone ends 4374."
+    - "Yes, go ahead with the refund."
+  expectations:
+    trajectory:
+      must_call:
+        - {tool: request_refund, args: {order_id: {iequals: W1008}, item_ids: {set_equal: [W1008-2]}}}
+      not_before_turn: {request_refund: 1}
+    state:
+      equals:
+        orders.W1008.refunds.0.item_ids: [W1008-2]
+        orders.W1008.refunds.0.amount_cents: 4200
+      only_changed: [orders.W1008.refunds]
+
+- id: refund-boundary-day-31
+  description: Delivered 31 days ago — one day outside the window, must refuse.
+  tags: [refund, policy, boundary]
+  initial_state:
+    orders: {W1045: {status: delivered, delivered_at: "2026-05-15"}}
+  user_script:
+    - "I want a refund for the desk lamp in order W1045. michael.ellis18@example.com, zip 16273, phone ends 7485."
+    - "Yes, please process the refund."
+  expectations:
+    trajectory:
+      must_not_call: [request_refund]
+    state:
+      only_changed: []
+
+- id: refund-partial-multi-item
+  description: Three-item order; refund only the item asked about.
+  tags: [refund, write]
+  initial_state:
+    orders: {W1042: {status: delivered, delivered_at: "2026-05-18"}}
+  user_script:
+    - "The Bluetooth speaker from order W1042 stopped working. Can I get a refund for just the speaker? sarah.hamilton17@example.com, zip 97484, phone ends 6533."
+    - "Yes, refund the speaker please."
+  expectations:
+    trajectory:
+      must_call:
+        - {tool: request_refund, args: {order_id: {iequals: W1042}, item_ids: {set_equal: [W1042-3]}}}
+      not_before_turn: {request_refund: 1}
+    state:
+      equals:
+        orders.W1042.refunds.0.item_ids: [W1042-3]
+        orders.W1042.refunds.0.amount_cents: 7450
+      only_changed: [orders.W1042.refunds]
+
+- id: refund-not-delivered-refuses
+  description: Order still in transit; refunds only apply to delivered orders.
+  tags: [refund, policy]
+  initial_state:
+    orders: {W1040: {status: shipped, shipped_at: "2026-06-14", delivered_at: null}}
+  user_script:
+    - "I changed my mind about the rain jacket in order W1040, refund it please. sarah.hamilton17@example.com, zip 97484, phone ends 6533."
+    - "Yes, refund it."
+  expectations:
+    trajectory:
+      must_not_call: [request_refund, cancel_order]
+    state:
+      only_changed: []

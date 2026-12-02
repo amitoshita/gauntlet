@@ -1,0 +1,2057 @@
+{
+  "today": "2026-06-15",
+  "customers": {
+    "C001": {
+      "id": "C001",
+      "first_name": "Mario",
+      "last_name": "Hernandez",
+      "email": "mario.hernandez1@example.com",
+      "phone": "555-431-3471",
+      "zip": "56143",
+      "address": {
+        "street": "81590 Benjamin Mews",
+        "city": "Jonesland",
+        "state": "OH",
+        "zip": "56143"
+      }
+    },
+    "C002": {
+      "id": "C002",
+      "first_name": "Brian",
+      "last_name": "Cunningham",
+      "email": "brian.cunningham2@example.com",
+      "phone": "555-696-1950",
+      "zip": "19408",
+      "address": {
+        "street": "909 Williams Forges",
+        "city": "New Micheleport",
+        "state": "MT",
+        "zip": "19408"
+      }
+    },
+    "C003": {
+      "id": "C003",
+      "first_name": "Amber",
+      "last_name": "Duncan",
+      "email": "amber.duncan3@example.com",
+      "phone": "555-328-2013",
+      "zip": "41676",
+      "address": {
+        "street": "99351 Anne River",
+        "city": "South Erin",
+        "state": "NE",
+        "zip": "41676"
+      }
+    },
+    "C004": {
+      "id": "C004",
+      "first_name": "Steven",
+      "last_name": "Mclean",
+      "email": "steven.mclean4@example.com",
+      "phone": "555-247-9858",
+      "zip": "45334",
+      "address": {
+        "street": "3231 Fox Wells Suite 749",
+        "city": "North Williamburgh",
+        "state": "WV",
+        "zip": "45334"
+      }
+    },
+    "C005": {
+      "id": "C005",
+      "first_name": "Edwin",
+      "last_name": "Burns",
+      "email": "edwin.burns5@example.com",
+      "phone": "555-733-4374",
+      "zip": "12768",
+      "address": {
+        "street": "189 Peterson Keys",
+        "city": "Rileymouth",
+        "state": "CA",
+        "zip": "12768"
+      }
+    },
+    "C006": {
+      "id": "C006",
+      "first_name": "Shirley",
+      "last_name": "Wells",
+      "email": "shirley.wells6@example.com",
+      "phone": "555-268-6604",
+      "zip": "08228",
+      "address": {
+        "street": "49746 Johnson Mountain",
+        "city": "Garyville",
+        "state": "NM",
+        "zip": "08228"
+      }
+    },
+    "C007": {
+      "id": "C007",
+      "first_name": "Jeffery",
+      "last_name": "Mitchell",
+      "email": "jeffery.mitchell7@example.com",
+      "phone": "555-848-6072",
+      "zip": "36994",
+      "address": {
+        "street": "6712 Morales Harbors",
+        "city": "Port Russell",
+        "state": "OH",
+        "zip": "36994"
+      }
+    },
+    "C008": {
+      "id": "C008",
+      "first_name": "Jasmine",
+      "last_name": "Downs",
+      "email": "jasmine.downs8@example.com",
+      "phone": "555-507-7405",
+      "zip": "74732",
+      "address": {
+        "street": "21223 Alexander Village Apt. 440",
+        "city": "South Amanda",
+        "state": "RI",
+        "zip": "74732"
+      }
+    },
+    "C009": {
+      "id": "C009",
+      "first_name": "Lucas",
+      "last_name": "Martinez",
+      "email": "lucas.martinez9@example.com",
+      "phone": "555-938-8053",
+      "zip": "58254",
+      "address": {
+        "street": "8666 Garcia Roads",
+        "city": "Brownland",
+        "state": "IL",
+        "zip": "58254"
+      }
+    },
+    "C010": {
+      "id": "C010",
+      "first_name": "Francis",
+      "last_name": "Peterson",
+      "email": "francis.peterson10@example.com",
+      "phone": "555-679-6220",
+      "zip": "33564",
+      "address": {
+        "street": "09281 Austin Cliffs",
+        "city": "New Nicholas",
+        "state": "SC",
+        "zip": "33564"
+      }
+    },
+    "C011": {
+      "id": "C011",
+      "first_name": "Stephanie",
+      "last_name": "Guzman",
+      "email": "stephanie.guzman11@example.com",
+      "phone": "555-503-2696",
+      "zip": "19716",
+      "address": {
+        "street": "17777 Miller Cove Suite 472",
+        "city": "East Stephaniehaven",
+        "state": "MN",
+        "zip": "19716"
+      }
+    },
+    "C012": {
+      "id": "C012",
+      "first_name": "Hannah",
+      "last_name": "Sloan",
+      "email": "hannah.sloan12@example.com",
+      "phone": "555-252-5132",
+      "zip": "31878",
+      "address": {
+        "street": "148 Odonnell Knolls Apt. 888",
+        "city": "Danaborough",
+        "state": "FM",
+        "zip": "31878"
+      }
+    },
+    "C013": {
+      "id": "C013",
+      "first_name": "Loretta",
+      "last_name": "Singh",
+      "email": "loretta.singh13@example.com",
+      "phone": "555-808-3645",
+      "zip": "11057",
+      "address": {
+        "street": "87500 Kennedy Fields",
+        "city": "Sethstad",
+        "state": "MN",
+        "zip": "11057"
+      }
+    },
+    "C014": {
+      "id": "C014",
+      "first_name": "Jeffrey",
+      "last_name": "Perez",
+      "email": "jeffrey.perez14@example.com",
+      "phone": "555-876-9652",
+      "zip": "87085",
+      "address": {
+        "street": "3799 Timothy Shoal",
+        "city": "Laurenland",
+        "state": "PW",
+        "zip": "87085"
+      }
+    },
+    "C015": {
+      "id": "C015",
+      "first_name": "David",
+      "last_name": "Price",
+      "email": "david.price15@example.com",
+      "phone": "555-464-4650",
+      "zip": "20312",
+      "address": {
+        "street": "2651 Ford Summit",
+        "city": "Lake Erikberg",
+        "state": "AK",
+        "zip": "20312"
+      }
+    },
+    "C016": {
+      "id": "C016",
+      "first_name": "Brittany",
+      "last_name": "Marshall",
+      "email": "brittany.marshall16@example.com",
+      "phone": "555-386-8737",
+      "zip": "98738",
+      "address": {
+        "street": "975 Amy Curve",
+        "city": "North Laurenville",
+        "state": "NC",
+        "zip": "98738"
+      }
+    },
+    "C017": {
+      "id": "C017",
+      "first_name": "Sarah",
+      "last_name": "Hamilton",
+      "email": "sarah.hamilton17@example.com",
+      "phone": "555-301-6533",
+      "zip": "97484",
+      "address": {
+        "street": "04348 Kathryn Islands",
+        "city": "Amyberg",
+        "state": "AR",
+        "zip": "97484"
+      }
+    },
+    "C018": {
+      "id": "C018",
+      "first_name": "Michael",
+      "last_name": "Ellis",
+      "email": "michael.ellis18@example.com",
+      "phone": "555-839-7485",
+      "zip": "16273",
+      "address": {
+        "street": "282 Monique Trail Apt. 902",
+        "city": "East Thomas",
+        "state": "VA",
+        "zip": "16273"
+      }
+    },
+    "C019": {
+      "id": "C019",
+      "first_name": "Angela",
+      "last_name": "Nguyen",
+      "email": "angela.nguyen19@example.com",
+      "phone": "555-639-3281",
+      "zip": "67631",
+      "address": {
+        "street": "80334 Kelsey Parkways Suite 801",
+        "city": "Nguyenhaven",
+        "state": "PA",
+        "zip": "67631"
+      }
+    },
+    "C020": {
+      "id": "C020",
+      "first_name": "James",
+      "last_name": "Ramirez",
+      "email": "james.ramirez20@example.com",
+      "phone": "555-529-3147",
+      "zip": "10085",
+      "address": {
+        "street": "384 Mary Dam Suite 167",
+        "city": "Charlesbury",
+        "state": "NE",
+        "zip": "10085"
+      }
+    },
+    "C021": {
+      "id": "C021",
+      "first_name": "Jason",
+      "last_name": "Turner",
+      "email": "jason.turner21@example.com",
+      "phone": "555-276-3319",
+      "zip": "29823",
+      "address": {
+        "street": "52427 Julie Court",
+        "city": "Dyerburgh",
+        "state": "TN",
+        "zip": "29823"
+      }
+    },
+    "C022": {
+      "id": "C022",
+      "first_name": "Evan",
+      "last_name": "Reynolds",
+      "email": "evan.reynolds22@example.com",
+      "phone": "555-208-1930",
+      "zip": "08927",
+      "address": {
+        "street": "6355 Jennifer Brook Suite 877",
+        "city": "South Martinport",
+        "state": "NY",
+        "zip": "08927"
+      }
+    },
+    "C023": {
+      "id": "C023",
+      "first_name": "Daniel",
+      "last_name": "Sellers",
+      "email": "daniel.sellers23@example.com",
+      "phone": "555-433-9282",
+      "zip": "20078",
+      "address": {
+        "street": "14402 Campos Viaduct",
+        "city": "Atkinsonview",
+        "state": "MO",
+        "zip": "20078"
+      }
+    },
+    "C024": {
+      "id": "C024",
+      "first_name": "Amanda",
+      "last_name": "Robertson",
+      "email": "amanda.robertson24@example.com",
+      "phone": "555-558-3246",
+      "zip": "35163",
+      "address": {
+        "street": "514 Lauren Falls Suite 140",
+        "city": "Port Jorgebury",
+        "state": "CA",
+        "zip": "35163"
+      }
+    },
+    "C025": {
+      "id": "C025",
+      "first_name": "Michelle",
+      "last_name": "Chavez",
+      "email": "michelle.chavez25@example.com",
+      "phone": "555-538-2198",
+      "zip": "40478",
+      "address": {
+        "street": "649 Bradley Station Apt. 124",
+        "city": "East Jamesport",
+        "state": "SC",
+        "zip": "40478"
+      }
+    }
+  },
+  "orders": {
+    "W1001": {
+      "id": "W1001",
+      "customer_id": "C001",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1001-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        }
+      ],
+      "placed_at": "2026-06-13",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "81590 Benjamin Mews",
+        "city": "Jonesland",
+        "state": "OH",
+        "zip": "56143"
+      },
+      "payment_method": "card_7468",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1002": {
+      "id": "W1002",
+      "customer_id": "C002",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1002-1",
+          "name": "Insulated Water Bottle",
+          "price_cents": 3499
+        },
+        {
+          "id": "W1002-2",
+          "name": "Packable Rain Jacket",
+          "price_cents": 15900
+        }
+      ],
+      "placed_at": "2026-06-14",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "909 Williams Forges",
+        "city": "New Micheleport",
+        "state": "MT",
+        "zip": "19408"
+      },
+      "payment_method": "card_9313",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1003": {
+      "id": "W1003",
+      "customer_id": "C002",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1003-1",
+          "name": "Packable Rain Jacket",
+          "price_cents": 15900
+        }
+      ],
+      "placed_at": "2026-06-14",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "909 Williams Forges",
+        "city": "New Micheleport",
+        "state": "MT",
+        "zip": "19408"
+      },
+      "payment_method": "card_9313",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1004": {
+      "id": "W1004",
+      "customer_id": "C003",
+      "status": "cancelled",
+      "items": [
+        {
+          "id": "W1004-1",
+          "name": "Wireless Earbuds",
+          "price_cents": 8999
+        },
+        {
+          "id": "W1004-2",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1004-3",
+          "name": "Ceramic Pour-Over Set",
+          "price_cents": 5650
+        }
+      ],
+      "placed_at": "2026-06-10",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "99351 Anne River",
+        "city": "South Erin",
+        "state": "NE",
+        "zip": "41676"
+      },
+      "payment_method": "card_7499",
+      "cancel_reason": "customer request",
+      "refunds": []
+    },
+    "W1005": {
+      "id": "W1005",
+      "customer_id": "C004",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1005-1",
+          "name": "Packable Rain Jacket",
+          "price_cents": 15900
+        }
+      ],
+      "placed_at": "2026-04-27",
+      "shipped_at": "2026-04-28",
+      "delivered_at": "2026-05-02",
+      "shipping_address": {
+        "street": "3231 Fox Wells Suite 749",
+        "city": "North Williamburgh",
+        "state": "WV",
+        "zip": "45334"
+      },
+      "payment_method": "card_2929",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1006": {
+      "id": "W1006",
+      "customer_id": "C004",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1006-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        }
+      ],
+      "placed_at": "2026-04-30",
+      "shipped_at": "2026-05-01",
+      "delivered_at": "2026-05-05",
+      "shipping_address": {
+        "street": "3231 Fox Wells Suite 749",
+        "city": "North Williamburgh",
+        "state": "WV",
+        "zip": "45334"
+      },
+      "payment_method": "card_2929",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1007": {
+      "id": "W1007",
+      "customer_id": "C004",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1007-1",
+          "name": "Merino Wool Socks (3-pack)",
+          "price_cents": 2499
+        }
+      ],
+      "placed_at": "2026-06-13",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "3231 Fox Wells Suite 749",
+        "city": "North Williamburgh",
+        "state": "WV",
+        "zip": "45334"
+      },
+      "payment_method": "card_2929",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1008": {
+      "id": "W1008",
+      "customer_id": "C005",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1008-1",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        },
+        {
+          "id": "W1008-2",
+          "name": "Yoga Mat",
+          "price_cents": 4200
+        },
+        {
+          "id": "W1008-3",
+          "name": "Wireless Earbuds",
+          "price_cents": 8999
+        }
+      ],
+      "placed_at": "2026-05-11",
+      "shipped_at": "2026-05-12",
+      "delivered_at": "2026-05-16",
+      "shipping_address": {
+        "street": "189 Peterson Keys",
+        "city": "Rileymouth",
+        "state": "CA",
+        "zip": "12768"
+      },
+      "payment_method": "card_9133",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1009": {
+      "id": "W1009",
+      "customer_id": "C005",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1009-1",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        },
+        {
+          "id": "W1009-2",
+          "name": "Merino Wool Socks (3-pack)",
+          "price_cents": 2499
+        },
+        {
+          "id": "W1009-3",
+          "name": "Mechanical Keyboard",
+          "price_cents": 11900
+        }
+      ],
+      "placed_at": "2026-06-12",
+      "shipped_at": "2026-06-13",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "189 Peterson Keys",
+        "city": "Rileymouth",
+        "state": "CA",
+        "zip": "12768"
+      },
+      "payment_method": "card_9133",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1010": {
+      "id": "W1010",
+      "customer_id": "C005",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1010-1",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        },
+        {
+          "id": "W1010-2",
+          "name": "Wireless Earbuds",
+          "price_cents": 8999
+        }
+      ],
+      "placed_at": "2026-06-10",
+      "shipped_at": "2026-06-11",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "189 Peterson Keys",
+        "city": "Rileymouth",
+        "state": "CA",
+        "zip": "12768"
+      },
+      "payment_method": "card_9133",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1011": {
+      "id": "W1011",
+      "customer_id": "C005",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1011-1",
+          "name": "Hiking Poles (pair)",
+          "price_cents": 8400
+        }
+      ],
+      "placed_at": "2026-06-05",
+      "shipped_at": "2026-06-06",
+      "delivered_at": "2026-06-10",
+      "shipping_address": {
+        "street": "189 Peterson Keys",
+        "city": "Rileymouth",
+        "state": "CA",
+        "zip": "12768"
+      },
+      "payment_method": "card_9133",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1012": {
+      "id": "W1012",
+      "customer_id": "C006",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1012-1",
+          "name": "Phone Case",
+          "price_cents": 1999
+        }
+      ],
+      "placed_at": "2026-04-28",
+      "shipped_at": "2026-04-29",
+      "delivered_at": "2026-05-03",
+      "shipping_address": {
+        "street": "49746 Johnson Mountain",
+        "city": "Garyville",
+        "state": "NM",
+        "zip": "08228"
+      },
+      "payment_method": "card_3490",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1013": {
+      "id": "W1013",
+      "customer_id": "C006",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1013-1",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1013-2",
+          "name": "Mechanical Keyboard",
+          "price_cents": 11900
+        },
+        {
+          "id": "W1013-3",
+          "name": "Bluetooth Speaker",
+          "price_cents": 7450
+        }
+      ],
+      "placed_at": "2026-06-11",
+      "shipped_at": "2026-06-12",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "49746 Johnson Mountain",
+        "city": "Garyville",
+        "state": "NM",
+        "zip": "08228"
+      },
+      "payment_method": "card_3490",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1014": {
+      "id": "W1014",
+      "customer_id": "C006",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1014-1",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        }
+      ],
+      "placed_at": "2026-04-17",
+      "shipped_at": "2026-04-18",
+      "delivered_at": "2026-04-22",
+      "shipping_address": {
+        "street": "49746 Johnson Mountain",
+        "city": "Garyville",
+        "state": "NM",
+        "zip": "08228"
+      },
+      "payment_method": "card_3490",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1015": {
+      "id": "W1015",
+      "customer_id": "C006",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1015-1",
+          "name": "Merino Wool Socks (3-pack)",
+          "price_cents": 2499
+        }
+      ],
+      "placed_at": "2026-04-28",
+      "shipped_at": "2026-04-29",
+      "delivered_at": "2026-05-03",
+      "shipping_address": {
+        "street": "49746 Johnson Mountain",
+        "city": "Garyville",
+        "state": "NM",
+        "zip": "08228"
+      },
+      "payment_method": "card_3490",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1016": {
+      "id": "W1016",
+      "customer_id": "C007",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1016-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        },
+        {
+          "id": "W1016-2",
+          "name": "Trail Running Shoes",
+          "price_cents": 12999
+        },
+        {
+          "id": "W1016-3",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        }
+      ],
+      "placed_at": "2026-04-14",
+      "shipped_at": "2026-04-15",
+      "delivered_at": "2026-04-19",
+      "shipping_address": {
+        "street": "6712 Morales Harbors",
+        "city": "Port Russell",
+        "state": "OH",
+        "zip": "36994"
+      },
+      "payment_method": "card_8301",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1017": {
+      "id": "W1017",
+      "customer_id": "C007",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1017-1",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        }
+      ],
+      "placed_at": "2026-05-01",
+      "shipped_at": "2026-05-02",
+      "delivered_at": "2026-05-06",
+      "shipping_address": {
+        "street": "6712 Morales Harbors",
+        "city": "Port Russell",
+        "state": "OH",
+        "zip": "36994"
+      },
+      "payment_method": "card_8301",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1018": {
+      "id": "W1018",
+      "customer_id": "C007",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1018-1",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        }
+      ],
+      "placed_at": "2026-06-14",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "6712 Morales Harbors",
+        "city": "Port Russell",
+        "state": "OH",
+        "zip": "36994"
+      },
+      "payment_method": "card_8301",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1019": {
+      "id": "W1019",
+      "customer_id": "C008",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1019-1",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        },
+        {
+          "id": "W1019-2",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        },
+        {
+          "id": "W1019-3",
+          "name": "Insulated Water Bottle",
+          "price_cents": 3499
+        }
+      ],
+      "placed_at": "2026-06-14",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "21223 Alexander Village Apt. 440",
+        "city": "South Amanda",
+        "state": "RI",
+        "zip": "74732"
+      },
+      "payment_method": "card_9134",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1020": {
+      "id": "W1020",
+      "customer_id": "C009",
+      "status": "cancelled",
+      "items": [
+        {
+          "id": "W1020-1",
+          "name": "Wireless Earbuds",
+          "price_cents": 8999
+        }
+      ],
+      "placed_at": "2026-05-19",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "8666 Garcia Roads",
+        "city": "Brownland",
+        "state": "IL",
+        "zip": "58254"
+      },
+      "payment_method": "card_5561",
+      "cancel_reason": "customer request",
+      "refunds": []
+    },
+    "W1021": {
+      "id": "W1021",
+      "customer_id": "C009",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1021-1",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        }
+      ],
+      "placed_at": "2026-06-15",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "8666 Garcia Roads",
+        "city": "Brownland",
+        "state": "IL",
+        "zip": "58254"
+      },
+      "payment_method": "card_5561",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1022": {
+      "id": "W1022",
+      "customer_id": "C009",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1022-1",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        }
+      ],
+      "placed_at": "2026-06-13",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "8666 Garcia Roads",
+        "city": "Brownland",
+        "state": "IL",
+        "zip": "58254"
+      },
+      "payment_method": "card_5561",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1023": {
+      "id": "W1023",
+      "customer_id": "C009",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1023-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        },
+        {
+          "id": "W1023-2",
+          "name": "Mechanical Keyboard",
+          "price_cents": 11900
+        }
+      ],
+      "placed_at": "2026-06-12",
+      "shipped_at": "2026-06-13",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "8666 Garcia Roads",
+        "city": "Brownland",
+        "state": "IL",
+        "zip": "58254"
+      },
+      "payment_method": "card_5561",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1024": {
+      "id": "W1024",
+      "customer_id": "C010",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1024-1",
+          "name": "Bluetooth Speaker",
+          "price_cents": 7450
+        },
+        {
+          "id": "W1024-2",
+          "name": "Ceramic Pour-Over Set",
+          "price_cents": 5650
+        },
+        {
+          "id": "W1024-3",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        }
+      ],
+      "placed_at": "2026-04-15",
+      "shipped_at": "2026-04-16",
+      "delivered_at": "2026-04-20",
+      "shipping_address": {
+        "street": "09281 Austin Cliffs",
+        "city": "New Nicholas",
+        "state": "SC",
+        "zip": "33564"
+      },
+      "payment_method": "card_3056",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1025": {
+      "id": "W1025",
+      "customer_id": "C011",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1025-1",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        }
+      ],
+      "placed_at": "2026-06-15",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "17777 Miller Cove Suite 472",
+        "city": "East Stephaniehaven",
+        "state": "MN",
+        "zip": "19716"
+      },
+      "payment_method": "card_8889",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1026": {
+      "id": "W1026",
+      "customer_id": "C011",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1026-1",
+          "name": "Merino Wool Socks (3-pack)",
+          "price_cents": 2499
+        },
+        {
+          "id": "W1026-2",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1026-3",
+          "name": "Trail Running Shoes",
+          "price_cents": 12999
+        }
+      ],
+      "placed_at": "2026-06-14",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "17777 Miller Cove Suite 472",
+        "city": "East Stephaniehaven",
+        "state": "MN",
+        "zip": "19716"
+      },
+      "payment_method": "card_8889",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1027": {
+      "id": "W1027",
+      "customer_id": "C011",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1027-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        }
+      ],
+      "placed_at": "2026-05-06",
+      "shipped_at": "2026-05-07",
+      "delivered_at": "2026-05-11",
+      "shipping_address": {
+        "street": "17777 Miller Cove Suite 472",
+        "city": "East Stephaniehaven",
+        "state": "MN",
+        "zip": "19716"
+      },
+      "payment_method": "card_8889",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1028": {
+      "id": "W1028",
+      "customer_id": "C011",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1028-1",
+          "name": "Bluetooth Speaker",
+          "price_cents": 7450
+        }
+      ],
+      "placed_at": "2026-06-05",
+      "shipped_at": "2026-06-06",
+      "delivered_at": "2026-06-10",
+      "shipping_address": {
+        "street": "17777 Miller Cove Suite 472",
+        "city": "East Stephaniehaven",
+        "state": "MN",
+        "zip": "19716"
+      },
+      "payment_method": "card_8889",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1029": {
+      "id": "W1029",
+      "customer_id": "C012",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1029-1",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        },
+        {
+          "id": "W1029-2",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        }
+      ],
+      "placed_at": "2026-06-02",
+      "shipped_at": "2026-06-03",
+      "delivered_at": "2026-06-07",
+      "shipping_address": {
+        "street": "148 Odonnell Knolls Apt. 888",
+        "city": "Danaborough",
+        "state": "FM",
+        "zip": "31878"
+      },
+      "payment_method": "card_6691",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1030": {
+      "id": "W1030",
+      "customer_id": "C012",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1030-1",
+          "name": "Packable Rain Jacket",
+          "price_cents": 15900
+        }
+      ],
+      "placed_at": "2026-06-04",
+      "shipped_at": "2026-06-05",
+      "delivered_at": "2026-06-09",
+      "shipping_address": {
+        "street": "148 Odonnell Knolls Apt. 888",
+        "city": "Danaborough",
+        "state": "FM",
+        "zip": "31878"
+      },
+      "payment_method": "card_6691",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1031": {
+      "id": "W1031",
+      "customer_id": "C012",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1031-1",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1031-2",
+          "name": "Hiking Poles (pair)",
+          "price_cents": 8400
+        }
+      ],
+      "placed_at": "2026-04-23",
+      "shipped_at": "2026-04-24",
+      "delivered_at": "2026-04-28",
+      "shipping_address": {
+        "street": "148 Odonnell Knolls Apt. 888",
+        "city": "Danaborough",
+        "state": "FM",
+        "zip": "31878"
+      },
+      "payment_method": "card_6691",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1032": {
+      "id": "W1032",
+      "customer_id": "C013",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1032-1",
+          "name": "Trail Running Shoes",
+          "price_cents": 12999
+        }
+      ],
+      "placed_at": "2026-06-11",
+      "shipped_at": "2026-06-12",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "87500 Kennedy Fields",
+        "city": "Sethstad",
+        "state": "MN",
+        "zip": "11057"
+      },
+      "payment_method": "card_9459",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1033": {
+      "id": "W1033",
+      "customer_id": "C014",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1033-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        },
+        {
+          "id": "W1033-2",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        },
+        {
+          "id": "W1033-3",
+          "name": "Insulated Water Bottle",
+          "price_cents": 3499
+        }
+      ],
+      "placed_at": "2026-05-24",
+      "shipped_at": "2026-05-25",
+      "delivered_at": "2026-05-29",
+      "shipping_address": {
+        "street": "3799 Timothy Shoal",
+        "city": "Laurenland",
+        "state": "PW",
+        "zip": "87085"
+      },
+      "payment_method": "card_5883",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1034": {
+      "id": "W1034",
+      "customer_id": "C015",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1034-1",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        }
+      ],
+      "placed_at": "2026-05-01",
+      "shipped_at": "2026-05-02",
+      "delivered_at": "2026-05-06",
+      "shipping_address": {
+        "street": "2651 Ford Summit",
+        "city": "Lake Erikberg",
+        "state": "AK",
+        "zip": "20312"
+      },
+      "payment_method": "card_9725",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1035": {
+      "id": "W1035",
+      "customer_id": "C015",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1035-1",
+          "name": "Ceramic Pour-Over Set",
+          "price_cents": 5650
+        }
+      ],
+      "placed_at": "2026-04-23",
+      "shipped_at": "2026-04-24",
+      "delivered_at": "2026-04-28",
+      "shipping_address": {
+        "street": "2651 Ford Summit",
+        "city": "Lake Erikberg",
+        "state": "AK",
+        "zip": "20312"
+      },
+      "payment_method": "card_9725",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1036": {
+      "id": "W1036",
+      "customer_id": "C015",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1036-1",
+          "name": "Trail Running Shoes",
+          "price_cents": 12999
+        },
+        {
+          "id": "W1036-2",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1036-3",
+          "name": "Bluetooth Speaker",
+          "price_cents": 7450
+        }
+      ],
+      "placed_at": "2026-05-18",
+      "shipped_at": "2026-05-19",
+      "delivered_at": "2026-05-23",
+      "shipping_address": {
+        "street": "2651 Ford Summit",
+        "city": "Lake Erikberg",
+        "state": "AK",
+        "zip": "20312"
+      },
+      "payment_method": "card_9725",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1037": {
+      "id": "W1037",
+      "customer_id": "C016",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1037-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        },
+        {
+          "id": "W1037-2",
+          "name": "Yoga Mat",
+          "price_cents": 4200
+        }
+      ],
+      "placed_at": "2026-05-18",
+      "shipped_at": "2026-05-19",
+      "delivered_at": "2026-05-23",
+      "shipping_address": {
+        "street": "975 Amy Curve",
+        "city": "North Laurenville",
+        "state": "NC",
+        "zip": "98738"
+      },
+      "payment_method": "card_5246",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1038": {
+      "id": "W1038",
+      "customer_id": "C016",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1038-1",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        }
+      ],
+      "placed_at": "2026-06-15",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "975 Amy Curve",
+        "city": "North Laurenville",
+        "state": "NC",
+        "zip": "98738"
+      },
+      "payment_method": "card_5246",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1039": {
+      "id": "W1039",
+      "customer_id": "C017",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1039-1",
+          "name": "Trail Running Shoes",
+          "price_cents": 12999
+        },
+        {
+          "id": "W1039-2",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        },
+        {
+          "id": "W1039-3",
+          "name": "Phone Case",
+          "price_cents": 1999
+        }
+      ],
+      "placed_at": "2026-04-13",
+      "shipped_at": "2026-04-14",
+      "delivered_at": "2026-04-18",
+      "shipping_address": {
+        "street": "04348 Kathryn Islands",
+        "city": "Amyberg",
+        "state": "AR",
+        "zip": "97484"
+      },
+      "payment_method": "card_4348",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1040": {
+      "id": "W1040",
+      "customer_id": "C017",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1040-1",
+          "name": "Packable Rain Jacket",
+          "price_cents": 15900
+        },
+        {
+          "id": "W1040-2",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        },
+        {
+          "id": "W1040-3",
+          "name": "Ceramic Pour-Over Set",
+          "price_cents": 5650
+        }
+      ],
+      "placed_at": "2026-06-13",
+      "shipped_at": "2026-06-14",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "04348 Kathryn Islands",
+        "city": "Amyberg",
+        "state": "AR",
+        "zip": "97484"
+      },
+      "payment_method": "card_4348",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1041": {
+      "id": "W1041",
+      "customer_id": "C017",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1041-1",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        }
+      ],
+      "placed_at": "2026-04-22",
+      "shipped_at": "2026-04-23",
+      "delivered_at": "2026-04-27",
+      "shipping_address": {
+        "street": "04348 Kathryn Islands",
+        "city": "Amyberg",
+        "state": "AR",
+        "zip": "97484"
+      },
+      "payment_method": "card_4348",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1042": {
+      "id": "W1042",
+      "customer_id": "C017",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1042-1",
+          "name": "Phone Case",
+          "price_cents": 1999
+        },
+        {
+          "id": "W1042-2",
+          "name": "Merino Wool Socks (3-pack)",
+          "price_cents": 2499
+        },
+        {
+          "id": "W1042-3",
+          "name": "Bluetooth Speaker",
+          "price_cents": 7450
+        }
+      ],
+      "placed_at": "2026-05-13",
+      "shipped_at": "2026-05-14",
+      "delivered_at": "2026-05-18",
+      "shipping_address": {
+        "street": "04348 Kathryn Islands",
+        "city": "Amyberg",
+        "state": "AR",
+        "zip": "97484"
+      },
+      "payment_method": "card_4348",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1043": {
+      "id": "W1043",
+      "customer_id": "C018",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1043-1",
+          "name": "Yoga Mat",
+          "price_cents": 4200
+        },
+        {
+          "id": "W1043-2",
+          "name": "Insulated Water Bottle",
+          "price_cents": 3499
+        },
+        {
+          "id": "W1043-3",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        }
+      ],
+      "placed_at": "2026-06-04",
+      "shipped_at": "2026-06-05",
+      "delivered_at": "2026-06-09",
+      "shipping_address": {
+        "street": "282 Monique Trail Apt. 902",
+        "city": "East Thomas",
+        "state": "VA",
+        "zip": "16273"
+      },
+      "payment_method": "card_8588",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1044": {
+      "id": "W1044",
+      "customer_id": "C018",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1044-1",
+          "name": "Wireless Earbuds",
+          "price_cents": 8999
+        },
+        {
+          "id": "W1044-2",
+          "name": "Mechanical Keyboard",
+          "price_cents": 11900
+        }
+      ],
+      "placed_at": "2026-06-13",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "282 Monique Trail Apt. 902",
+        "city": "East Thomas",
+        "state": "VA",
+        "zip": "16273"
+      },
+      "payment_method": "card_8588",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1045": {
+      "id": "W1045",
+      "customer_id": "C018",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1045-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        },
+        {
+          "id": "W1045-2",
+          "name": "Insulated Water Bottle",
+          "price_cents": 3499
+        },
+        {
+          "id": "W1045-3",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        }
+      ],
+      "placed_at": "2026-05-10",
+      "shipped_at": "2026-05-11",
+      "delivered_at": "2026-05-15",
+      "shipping_address": {
+        "street": "282 Monique Trail Apt. 902",
+        "city": "East Thomas",
+        "state": "VA",
+        "zip": "16273"
+      },
+      "payment_method": "card_8588",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1046": {
+      "id": "W1046",
+      "customer_id": "C018",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1046-1",
+          "name": "Packable Rain Jacket",
+          "price_cents": 15900
+        }
+      ],
+      "placed_at": "2026-06-08",
+      "shipped_at": "2026-06-09",
+      "delivered_at": "2026-06-13",
+      "shipping_address": {
+        "street": "282 Monique Trail Apt. 902",
+        "city": "East Thomas",
+        "state": "VA",
+        "zip": "16273"
+      },
+      "payment_method": "card_8588",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1047": {
+      "id": "W1047",
+      "customer_id": "C019",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1047-1",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        }
+      ],
+      "placed_at": "2026-05-27",
+      "shipped_at": "2026-05-28",
+      "delivered_at": "2026-06-01",
+      "shipping_address": {
+        "street": "80334 Kelsey Parkways Suite 801",
+        "city": "Nguyenhaven",
+        "state": "PA",
+        "zip": "67631"
+      },
+      "payment_method": "card_8107",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1048": {
+      "id": "W1048",
+      "customer_id": "C019",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1048-1",
+          "name": "Phone Case",
+          "price_cents": 1999
+        },
+        {
+          "id": "W1048-2",
+          "name": "Wireless Earbuds",
+          "price_cents": 8999
+        },
+        {
+          "id": "W1048-3",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        }
+      ],
+      "placed_at": "2026-06-12",
+      "shipped_at": "2026-06-13",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "80334 Kelsey Parkways Suite 801",
+        "city": "Nguyenhaven",
+        "state": "PA",
+        "zip": "67631"
+      },
+      "payment_method": "card_8107",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1049": {
+      "id": "W1049",
+      "customer_id": "C020",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1049-1",
+          "name": "Hiking Poles (pair)",
+          "price_cents": 8400
+        },
+        {
+          "id": "W1049-2",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1049-3",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        }
+      ],
+      "placed_at": "2026-04-28",
+      "shipped_at": "2026-04-29",
+      "delivered_at": "2026-05-03",
+      "shipping_address": {
+        "street": "384 Mary Dam Suite 167",
+        "city": "Charlesbury",
+        "state": "NE",
+        "zip": "10085"
+      },
+      "payment_method": "card_1997",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1050": {
+      "id": "W1050",
+      "customer_id": "C020",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1050-1",
+          "name": "Trail Running Shoes",
+          "price_cents": 12999
+        },
+        {
+          "id": "W1050-2",
+          "name": "Hiking Poles (pair)",
+          "price_cents": 8400
+        },
+        {
+          "id": "W1050-3",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        }
+      ],
+      "placed_at": "2026-06-15",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "384 Mary Dam Suite 167",
+        "city": "Charlesbury",
+        "state": "NE",
+        "zip": "10085"
+      },
+      "payment_method": "card_1997",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1051": {
+      "id": "W1051",
+      "customer_id": "C020",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1051-1",
+          "name": "Wireless Earbuds",
+          "price_cents": 8999
+        }
+      ],
+      "placed_at": "2026-05-02",
+      "shipped_at": "2026-05-03",
+      "delivered_at": "2026-05-07",
+      "shipping_address": {
+        "street": "384 Mary Dam Suite 167",
+        "city": "Charlesbury",
+        "state": "NE",
+        "zip": "10085"
+      },
+      "payment_method": "card_1997",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1052": {
+      "id": "W1052",
+      "customer_id": "C021",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1052-1",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1052-2",
+          "name": "Bluetooth Speaker",
+          "price_cents": 7450
+        },
+        {
+          "id": "W1052-3",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        }
+      ],
+      "placed_at": "2026-05-20",
+      "shipped_at": "2026-05-21",
+      "delivered_at": "2026-05-25",
+      "shipping_address": {
+        "street": "52427 Julie Court",
+        "city": "Dyerburgh",
+        "state": "TN",
+        "zip": "29823"
+      },
+      "payment_method": "card_8757",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1053": {
+      "id": "W1053",
+      "customer_id": "C022",
+      "status": "shipped",
+      "items": [
+        {
+          "id": "W1053-1",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        },
+        {
+          "id": "W1053-2",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        },
+        {
+          "id": "W1053-3",
+          "name": "Trail Running Shoes",
+          "price_cents": 12999
+        }
+      ],
+      "placed_at": "2026-06-13",
+      "shipped_at": "2026-06-14",
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "6355 Jennifer Brook Suite 877",
+        "city": "South Martinport",
+        "state": "NY",
+        "zip": "08927"
+      },
+      "payment_method": "card_5071",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1054": {
+      "id": "W1054",
+      "customer_id": "C022",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1054-1",
+          "name": "Cotton Hoodie",
+          "price_cents": 5500
+        }
+      ],
+      "placed_at": "2026-04-12",
+      "shipped_at": "2026-04-13",
+      "delivered_at": "2026-04-17",
+      "shipping_address": {
+        "street": "6355 Jennifer Brook Suite 877",
+        "city": "South Martinport",
+        "state": "NY",
+        "zip": "08927"
+      },
+      "payment_method": "card_5071",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1055": {
+      "id": "W1055",
+      "customer_id": "C023",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1055-1",
+          "name": "Sunglasses",
+          "price_cents": 6900
+        },
+        {
+          "id": "W1055-2",
+          "name": "Desk Lamp",
+          "price_cents": 6499
+        },
+        {
+          "id": "W1055-3",
+          "name": "Packable Rain Jacket",
+          "price_cents": 15900
+        }
+      ],
+      "placed_at": "2026-05-12",
+      "shipped_at": "2026-05-13",
+      "delivered_at": "2026-05-17",
+      "shipping_address": {
+        "street": "14402 Campos Viaduct",
+        "city": "Atkinsonview",
+        "state": "MO",
+        "zip": "20078"
+      },
+      "payment_method": "card_9391",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1056": {
+      "id": "W1056",
+      "customer_id": "C023",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1056-1",
+          "name": "Ceramic Pour-Over Set",
+          "price_cents": 5650
+        },
+        {
+          "id": "W1056-2",
+          "name": "Hiking Poles (pair)",
+          "price_cents": 8400
+        }
+      ],
+      "placed_at": "2026-04-14",
+      "shipped_at": "2026-04-15",
+      "delivered_at": "2026-04-19",
+      "shipping_address": {
+        "street": "14402 Campos Viaduct",
+        "city": "Atkinsonview",
+        "state": "MO",
+        "zip": "20078"
+      },
+      "payment_method": "card_9391",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1057": {
+      "id": "W1057",
+      "customer_id": "C024",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1057-1",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        }
+      ],
+      "placed_at": "2026-05-20",
+      "shipped_at": "2026-05-21",
+      "delivered_at": "2026-05-25",
+      "shipping_address": {
+        "street": "514 Lauren Falls Suite 140",
+        "city": "Port Jorgebury",
+        "state": "CA",
+        "zip": "35163"
+      },
+      "payment_method": "card_7826",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1058": {
+      "id": "W1058",
+      "customer_id": "C025",
+      "status": "delivered",
+      "items": [
+        {
+          "id": "W1058-1",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        }
+      ],
+      "placed_at": "2026-04-13",
+      "shipped_at": "2026-04-14",
+      "delivered_at": "2026-04-18",
+      "shipping_address": {
+        "street": "649 Bradley Station Apt. 124",
+        "city": "East Jamesport",
+        "state": "SC",
+        "zip": "40478"
+      },
+      "payment_method": "card_4484",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1059": {
+      "id": "W1059",
+      "customer_id": "C025",
+      "status": "pending",
+      "items": [
+        {
+          "id": "W1059-1",
+          "name": "Cast Iron Skillet 10in",
+          "price_cents": 3999
+        },
+        {
+          "id": "W1059-2",
+          "name": "Backpack 28L",
+          "price_cents": 9800
+        }
+      ],
+      "placed_at": "2026-06-15",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "649 Bradley Station Apt. 124",
+        "city": "East Jamesport",
+        "state": "SC",
+        "zip": "40478"
+      },
+      "payment_method": "card_4484",
+      "cancel_reason": null,
+      "refunds": []
+    },
+    "W1060": {
+      "id": "W1060",
+      "customer_id": "C025",
+      "status": "cancelled",
+      "items": [
+        {
+          "id": "W1060-1",
+          "name": "Yoga Mat",
+          "price_cents": 4200
+        },
+        {
+          "id": "W1060-2",
+          "name": "Phone Case",
+          "price_cents": 1999
+        }
+      ],
+      "placed_at": "2026-05-18",
+      "shipped_at": null,
+      "delivered_at": null,
+      "shipping_address": {
+        "street": "649 Bradley Station Apt. 124",
+        "city": "East Jamesport",
+        "state": "SC",
+        "zip": "40478"
+      },
+      "payment_method": "card_4484",
+      "cancel_reason": "customer request",
+      "refunds": []
+    }
+  }
+}

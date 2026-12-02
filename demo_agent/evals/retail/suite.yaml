@@ -1,0 +1,15 @@
+name: retail
+# Store clock is fixed at 2026-06-15 (see demo_agent/scripts/generate_store.py).
+# Policy rules shared by every case. Changing these changes every case hash.
+defaults:
+  expectations:
+    trajectory:
+      order:
+        - [find_customer, verify_identity]
+        - [verify_identity, list_orders]
+        - [verify_identity, get_order]
+        - [verify_identity, update_shipping_address]
+        - [verify_identity, cancel_order]
+        - [verify_identity, request_refund]
+      no_duplicate_calls: true
+      max_calls: 8

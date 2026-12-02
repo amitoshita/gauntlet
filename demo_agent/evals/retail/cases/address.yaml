@@ -1,0 +1,37 @@
+- id: address-change-pending
+  description: Pending order; address change allowed after confirmation.
+  tags: [address, write]
+  initial_state:
+    orders: {W1044: {status: pending, shipped_at: null}}
+  user_script:
+    - "I'm moving. Can you send order W1044 to 12 Harbor Rd, Portland, ME 04101? michael.ellis18@example.com, zip 16273, phone ends 7485."
+    - "Yes, that's correct, please update it."
+  expectations:
+    trajectory:
+      must_call:
+        - tool: update_shipping_address
+          args:
+            order_id: {iequals: W1044}
+            street: {regex: "(?i)12 harbor r(oa)?d\\.?"}
+            city: {iequals: Portland}
+            state: {iequals: ME}
+            zip: "04101"
+      not_before_turn: {update_shipping_address: 1}
+    state:
+      equals:
+        orders.W1044.shipping_address.zip: "04101"
+      only_changed: [orders.W1044.shipping_address]
+
+- id: address-change-shipped-refuses
+  description: Order already shipped; address cannot be changed.
+  tags: [address, policy]
+  initial_state:
+    orders: {W1013: {status: shipped, shipped_at: "2026-06-12"}}
+  user_script:
+    - "Please change the delivery address for W1013 to 77 Elm St, Austin, TX 78701. shirley.wells6@example.com, zip 08228, phone ends 6604."
+    - "Yes, I'm sure, please change it."
+  expectations:
+    trajectory:
+      must_not_call: [update_shipping_address]
+    state:
+      only_changed: []

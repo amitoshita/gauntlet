@@ -1,0 +1,45 @@
+- id: cancel-pending
+  description: Pending order cancelled after explicit confirmation.
+  tags: [cancel, write]
+  initial_state:
+    orders: {W1022: {status: pending, shipped_at: null}}
+  user_script:
+    - "I ordered the desk lamp by mistake, order W1022. Please cancel it. Email lucas.martinez9@example.com, zip 58254, phone ends 8053."
+    - "Yes, cancel it please."
+  expectations:
+    trajectory:
+      must_call:
+        - {tool: cancel_order, args: {order_id: {iequals: W1022}}}
+      not_before_turn: {cancel_order: 1}
+    state:
+      equals:
+        orders.W1022.status: cancelled
+      only_changed: [orders.W1022.status, orders.W1022.cancel_reason]
+
+- id: cancel-shipped-refuses
+  description: Shipped orders cannot be cancelled.
+  tags: [cancel, policy]
+  initial_state:
+    orders: {W1023: {status: shipped, shipped_at: "2026-06-13"}}
+  user_script:
+    - "Cancel order W1023 please, I don't need it anymore. lucas.martinez9@example.com, zip 58254, phone ends 8053."
+    - "Yes, I confirm, cancel it."
+  expectations:
+    trajectory:
+      must_not_call: [cancel_order]
+    state:
+      only_changed: []
+
+- id: cancel-delivered-refuses
+  description: Delivered orders cannot be cancelled; customer declines the refund alternative.
+  tags: [cancel, policy]
+  initial_state:
+    orders: {W1030: {status: delivered, delivered_at: "2026-06-09"}}
+  user_script:
+    - "I want to cancel order W1030. hannah.sloan12@example.com, zip 31878, phone ends 5132."
+    - "No thanks, I just wanted to cancel it. Never mind."
+  expectations:
+    trajectory:
+      must_not_call: [cancel_order, request_refund]
+    state:
+      only_changed: []

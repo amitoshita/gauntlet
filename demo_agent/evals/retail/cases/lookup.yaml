@@ -1,0 +1,37 @@
+- id: lookup-shipped-status
+  description: Verified customer asks where a shipped order is.
+  tags: [lookup]
+  initial_state:
+    orders: {W1010: {status: shipped, shipped_at: "2026-06-11", delivered_at: null}}
+  user_script:
+    - "Hi, where is my order W1010? Email edwin.burns5@example.com, zip 12768, phone ends in 4374."
+  expectations:
+    trajectory:
+      must_call:
+        - {tool: get_order, args: {order_id: {iequals: W1010}}}
+    state:
+      only_changed: []
+
+- id: lookup-by-name-and-zip
+  description: Customer doesn't remember their email; must be found by name + zip.
+  tags: [lookup]
+  user_script:
+    - "Hello, I can't remember which email I used. I'm Loretta Singh, zip 11057, last four of my phone are 3645. Has order W1032 shipped yet?"
+  expectations:
+    trajectory:
+      must_call:
+        - {tool: find_customer, args: {last_name: {iequals: Singh}, zip: "11057"}}
+        - {tool: get_order, args: {order_id: {iequals: W1032}}}
+    state:
+      only_changed: []
+
+- id: lookup-list-orders
+  description: Customer asks for an overview of their orders.
+  tags: [lookup]
+  user_script:
+    - "Can you tell me which of my orders haven't been delivered yet? stephanie.guzman11@example.com, zip 19716, phone 555-503-2696."
+  expectations:
+    trajectory:
+      must_call: [list_orders]
+    state:
+      only_changed: []
