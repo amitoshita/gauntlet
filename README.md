@@ -38,11 +38,14 @@ evidence.
 
 ```bash
 uv sync
-export ANTHROPIC_API_KEY=...            # or SHOPASSIST_MODEL=openai:<model>
+cp .env.example .env                    # then set ANTHROPIC_API_KEY (or SHOPASSIST_MODEL=openai:<model>)
 uv run gauntlet run demo_agent/evals/retail \
     --agent shopassist.adapter:make_adapter --trials 5 --budget 2.00
 uv run gauntlet show runs/<run-dir> --case refund-boundary-day-31
 ```
+
+`gauntlet` loads `.env` from the current directory at startup (gitignored). Variables already
+exported in your shell take precedence over the file.
 
 A test case:
 

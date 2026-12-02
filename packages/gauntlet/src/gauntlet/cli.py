@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Annotated, Any
 
 import typer
+from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
 
@@ -23,6 +24,12 @@ from gauntlet.summary import failure_signatures, summarize
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 console = Console()
+
+
+@app.callback()
+def _load_env() -> None:
+    """Load ``./.env`` before any command runs. Variables already set in the shell win."""
+    load_dotenv(Path.cwd() / ".env", override=False)
 
 
 def _load_adapter(spec: str) -> AgentAdapter:
